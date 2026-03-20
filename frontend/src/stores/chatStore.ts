@@ -56,7 +56,17 @@ export const useChatStore = create<ChatStore>((set) => ({
         // Append question as assistant message
         break;
       case "classified": {
-        const item = data as unknown as ClassifiedItem;
+        const raw = data as Record<string, unknown>;
+        const item: ClassifiedItem = {
+          id: raw.id as number,
+          title: raw.title as string,
+          gtdType: (raw.gtd_type || raw.gtdType) as ClassifiedItem["gtdType"],
+          status: (raw.status as string) || "not_started",
+          dueDate: (raw.due_date || raw.dueDate) as string | undefined,
+          project: raw.project as string | undefined,
+          context: raw.context as string | undefined,
+          notes: raw.notes as string | undefined,
+        };
         set((state) => ({
           classifiedItems: [...state.classifiedItems, item],
           pendingItems: state.pendingItems.filter((p) => p.id !== item.id),

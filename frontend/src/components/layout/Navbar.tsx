@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 
 export function Navbar() {
@@ -14,6 +15,12 @@ export function Navbar() {
         {session?.user?.name && (
           <span className="text-xs text-gray-500">{session.user.name}</span>
         )}
+        <Link
+          href="/setup"
+          className="text-xs text-gray-500 hover:text-gray-700"
+        >
+          Integrations
+        </Link>
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="text-xs text-gray-500 hover:text-gray-700"

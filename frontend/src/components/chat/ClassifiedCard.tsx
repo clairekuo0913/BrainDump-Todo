@@ -46,7 +46,7 @@ export function ClassifiedCard({ item, onConfirm, onEdit }: ClassifiedCardProps)
             onClick={() => onConfirm?.(item.id)}
             className="text-xs px-3 py-1 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition"
           >
-            Confirm &amp; Sync
+            Save Task
           </button>
           <button
             onClick={() => onEdit?.(item.id)}

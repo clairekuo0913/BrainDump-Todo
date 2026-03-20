@@ -1,10 +1,10 @@
 "use client";
 
-import { NotionTask } from "@/types/task";
+import { Task } from "@/types/task";
 
 interface TaskItemProps {
-  task: NotionTask;
-  onToggleStatus?: (task: NotionTask) => void;
+  task: Task;
+  onToggleStatus?: (task: Task) => void;
 }
 
 const statusColors: Record<string, string> = {

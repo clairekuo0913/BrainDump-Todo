@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from datetime import date
+import uuid
+from datetime import date, datetime
 from enum import Enum
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict, alias_generators
 
 
 class GTDType(str, Enum):
@@ -36,12 +37,20 @@ class TaskUpdate(BaseModel):
 
 
 class TaskOut(BaseModel):
-    id: str
-    notion_page_id: str
+    model_config = ConfigDict(
+        from_attributes=True,
+        alias_generator=alias_generators.to_camel,
+        populate_by_name=True,
+    )
+
+    id: uuid.UUID
     title: str
-    gtd_type: GTDType | None = None
-    status: str | None = None
+    gtd_type: str
+    status: str
     due_date: date | None = None
     project: str | None = None
     context: str | None = None
     notes: str | None = None
+    notion_page_id: str | None = None
+    notion_synced_at: datetime | None = None
+    created_at: datetime | None = None

@@ -34,9 +34,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             }),
           });
           const data = await res.json();
-          token.backendToken = data.access_token;
-          token.userId = data.user.id;
-          token.hasNotion = data.user.has_notion;
+          if (!res.ok) {
+            console.error("Backend register error:", res.status, data);
+          } else {
+            token.backendToken = data.access_token;
+            token.userId = data.user.id;
+            token.hasNotion = data.user.has_notion;
+          }
         } catch (e) {
           console.error("Backend registration failed:", e);
         }

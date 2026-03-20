@@ -2,7 +2,7 @@
 
 import { useTasks } from "@/hooks/useTasks";
 import { TaskItem } from "./TaskItem";
-import { NotionTask } from "@/types/task";
+import { Task } from "@/types/task";
 import { useSession } from "next-auth/react";
 import { apiFetch } from "@/lib/api";
 
@@ -10,11 +10,11 @@ export function InboxList() {
   const { tasks, isLoading, mutate } = useTasks("next_action");
   const { data: session } = useSession();
 
-  const toggleStatus = async (task: NotionTask) => {
+  const toggleStatus = async (task: Task) => {
     if (!session?.backendToken) return;
     const newStatus = task.status === "done" ? "not_started" : "done";
     try {
-      await apiFetch(`/api/tasks/${task.notionPageId}`, {
+      await apiFetch(`/api/tasks/${task.id}`, {
         method: "PATCH",
         token: session.backendToken,
         body: JSON.stringify({ status: newStatus }),

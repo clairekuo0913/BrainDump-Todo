@@ -2,9 +2,8 @@ export type GTDType = "project" | "next_action" | "waiting_for" | "someday_maybe
 
 export type TaskStatus = "not_started" | "in_progress" | "done" | "waiting";
 
-export interface NotionTask {
+export interface Task {
   id: string;
-  notionPageId: string;
   title: string;
   gtdType: GTDType;
   status: TaskStatus;
@@ -12,6 +11,8 @@ export interface NotionTask {
   project?: string;
   context?: string;
   notes?: string;
+  notionPageId?: string;
+  notionSyncedAt?: string;
 }
 
 export interface CalendarEvent {

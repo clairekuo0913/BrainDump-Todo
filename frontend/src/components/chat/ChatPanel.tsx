@@ -50,7 +50,11 @@ export function ChatPanel() {
   }, [messages, chatEvents, isStreaming, scrollToBottom]);
 
   const handleSend = async (content: string) => {
-    if (!session?.backendToken) return;
+    if (!session?.backendToken) {
+      console.error("No backend token — try signing out and back in");
+      setToast({ message: "Not authenticated. Please sign out and sign in again.", type: "error" });
+      return;
+    }
 
     const userMsg: Message = {
       id: crypto.randomUUID(),
@@ -140,10 +144,10 @@ export function ChatPanel() {
         }),
       });
       useChatStore.getState().markItemSynced(itemId);
-      setToast({ message: "Synced to Notion!", type: "success" });
+      setToast({ message: "Task saved!", type: "success" });
     } catch (err) {
-      console.error("Sync error:", err);
-      setToast({ message: "Failed to sync to Notion", type: "error" });
+      console.error("Save error:", err);
+      setToast({ message: "Failed to save task", type: "error" });
     }
   };
 

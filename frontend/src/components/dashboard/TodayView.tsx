@@ -4,7 +4,7 @@ import { useTasks } from "@/hooks/useTasks";
 import { useCalendar } from "@/hooks/useCalendar";
 import { TaskItem } from "./TaskItem";
 import { CalendarEvent } from "./CalendarEvent";
-import { NotionTask } from "@/types/task";
+import { Task } from "@/types/task";
 import { useSession } from "next-auth/react";
 import { apiFetch } from "@/lib/api";
 
@@ -19,11 +19,11 @@ export function TodayView() {
     (t) => t.dueDate === today || t.gtdType === "calendar"
   );
 
-  const toggleStatus = async (task: NotionTask) => {
+  const toggleStatus = async (task: Task) => {
     if (!session?.backendToken) return;
     const newStatus = task.status === "done" ? "not_started" : "done";
     try {
-      await apiFetch(`/api/tasks/${task.notionPageId}`, {
+      await apiFetch(`/api/tasks/${task.id}`, {
         method: "PATCH",
         token: session.backendToken,
         body: JSON.stringify({ status: newStatus }),

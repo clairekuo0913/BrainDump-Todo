@@ -110,11 +110,12 @@ class GeminiProvider:
             tool_defs = [types.Tool(function_declarations=declarations)]
 
         content_buffer = ""
-        async for chunk in self._client.aio.models.generate_content_stream(
+        stream = await self._client.aio.models.generate_content_stream(
             model=self.model,
             contents=contents,
             config=types.GenerateContentConfig(tools=tool_defs) if tool_defs else None,
-        ):
+        )
+        async for chunk in stream:
             # Check for function calls
             if chunk.candidates and chunk.candidates[0].content and chunk.candidates[0].content.parts:
                 for part in chunk.candidates[0].content.parts:

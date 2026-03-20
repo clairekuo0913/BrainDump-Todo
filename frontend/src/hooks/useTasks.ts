@@ -3,7 +3,7 @@
 import useSWR from "swr";
 import { useSession } from "next-auth/react";
 import { apiFetch } from "@/lib/api";
-import { NotionTask } from "@/types/task";
+import { Task } from "@/types/task";
 
 export function useTasks(gtdType?: string) {
   const { data: session } = useSession();
@@ -11,7 +11,7 @@ export function useTasks(gtdType?: string) {
 
   const key = token ? `/api/tasks${gtdType ? `?gtd_type=${gtdType}` : ""}` : null;
 
-  const { data, error, isLoading, mutate } = useSWR<NotionTask[]>(
+  const { data, error, isLoading, mutate } = useSWR<Task[]>(
     key,
     (url: string) => apiFetch(url, { token }),
     {

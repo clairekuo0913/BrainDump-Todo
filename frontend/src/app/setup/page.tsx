@@ -119,10 +119,20 @@ function SetupContent() {
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-12">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-bold text-gray-900">Setup BrainDump</h1>
-        <p className="mt-1 text-gray-500">
-          Connect your Notion workspace and configure your task database.
-        </p>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900">Integrations</h1>
+            <p className="mt-1 text-gray-500">
+              Optionally connect Notion to sync your tasks.
+            </p>
+          </div>
+          <button
+            onClick={() => router.push("/inbox")}
+            className="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+          >
+            Skip for now
+          </button>
+        </div>
 
         {/* Step indicators */}
         <div className="mt-8 flex items-center gap-2">

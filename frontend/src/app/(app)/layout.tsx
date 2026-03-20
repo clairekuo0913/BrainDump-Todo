@@ -14,10 +14,6 @@ export default async function AppShellLayout({
     redirect("/login");
   }
 
-  if (!session.hasNotion) {
-    redirect("/setup");
-  }
-
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />

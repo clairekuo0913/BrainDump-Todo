@@ -22,3 +22,4 @@ class User(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     # relationships
     chat_sessions = relationship("ChatSession", back_populates="user", lazy="selectin")
     sync_logs = relationship("NotionSyncLog", back_populates="user", lazy="selectin")
+    tasks = relationship("Task", back_populates="user", lazy="selectin")

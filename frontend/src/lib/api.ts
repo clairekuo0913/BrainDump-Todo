@@ -16,7 +16,8 @@ export async function apiFetch<T>(path: string, options: FetchOptions = {}): Pro
   const res = await fetch(`${BACKEND_URL}${path}`, { headers, ...rest });
   if (!res.ok) {
     const error = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new Error(error.detail || res.statusText);
+    const message = typeof error.detail === "string" ? error.detail : JSON.stringify(error.detail) || res.statusText;
+    throw new Error(message);
   }
   return res.json();
 }

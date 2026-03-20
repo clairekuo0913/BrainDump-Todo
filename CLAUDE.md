@@ -9,7 +9,7 @@ Monorepo: `frontend/` (Next.js 16 + TypeScript) and `backend/` (Python FastAPI +
 - **Frontend**: Next.js App Router, Tailwind CSS, Zustand (chat state), SWR (server data), NextAuth v5 (Google OAuth)
 - **Backend**: FastAPI, SQLAlchemy async + asyncpg, Alembic migrations, PostgreSQL
 - **AI**: Gemini (primary) + Claude (fallback) with function calling for structured parsing/classification, streaming SSE for chat
-- **Storage**: Tasks live in Notion (source of truth), auth/sessions in PostgreSQL
+- **Storage**: Tasks in PostgreSQL (primary), optional Notion sync. Auth/sessions in PostgreSQL
 
 ## Key Commands
 
@@ -33,10 +33,15 @@ docker compose up
 - All DB primary keys are UUIDs
 - SSE (not WebSocket) for chat streaming — unidirectional is sufficient
 - Chain state persisted in `chat_messages.metadata` JSONB — backend is stateless
+- Tasks stored in PostgreSQL `tasks` table; Notion sync is optional background operation
 - Notion field mapping is user-configurable (stored in `users.field_mapping` JSONB)
 - Frontend uses `(app)` route group for authenticated routes, `(auth)` for login
 - Next.js 16 uses `proxy.ts` instead of `middleware.ts`
 
 ## Environment Variables
 
-See `.env.example` at project root. Required: DATABASE_URL, JWT_SECRET, ENCRYPTION_KEY, GEMINI_API_KEY (or ANTHROPIC_API_KEY), GOOGLE_CLIENT_ID/SECRET, NEXTAUTH_SECRET.
+See `.env.example` at project root. Required: DATABASE_URL, JWT_SECRET, ENCRYPTION_KEY, GEMINI_API_KEY (or ANTHROPIC_API_KEY), GOOGLE_CLIENT_ID/SECRET, NEXTAUTH_SECRET. Notion and Calendar keys are optional.
+
+## Doc Sync Rule
+
+When modifying any code, also read and update **all related documentation** (README.md, CLAUDE.md, backend/CLAUDE.md, frontend/CLAUDE.md, docs/*.md) to reflect the current state. Remove references to old code, deleted features, or renamed files — do not preserve outdated information. Docs should always describe what the code does **now**, not what it used to do.
